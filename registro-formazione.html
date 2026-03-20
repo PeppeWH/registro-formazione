@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Formazione — IC Leinì</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #0f1923;
+  --ink2:       #3d4f5c;
+  --ink3:       #8a9aa6;
+  --paper:      #f7f5f0;
+  --white:      #ffffff;
+  --cream:      #ede9e0;
+  --red:        #c0392b;
+  --red-soft:   #f5e6e4;
+  --teal:       #1a6b6b;
+  --teal-soft:  #e0f0f0;
+  --gold:       #a67c00;
+  --green:      #2d6a4f;
+  --green-soft: #d8f3dc;
+  --border:     #ddd8cc;
+  --r:          14px;
+  --shadow:     0 2px 20px rgba(15,25,35,.09);
+  --shadow-lg:  0 8px 40px rgba(15,25,35,.14);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Figtree', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--ink);
+  height: 62px;
+  display: flex; align-items: center;
+  padding: 0 28px;
+  gap: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  flex: 1;
+}
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--red), #8b1a1a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  color: #fff; font-size: 17px; letter-spacing: .01em;
+}
+.brand-sub { color: rgba(255,255,255,.45); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+.tb-nav { display: flex; gap: 6px; }
+.tb-btn {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.8);
+  padding: 7px 16px; border-radius: 8px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all .18s;
+}
+.tb-btn:hover  { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.45); color: #fff; }
+.tb-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+.tb-exit {
+  background: transparent; border: 1.5px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.6); padding: 6px 12px; border-radius: 7px;
+  font-size: 12px; cursor: pointer; transition: all .18s; display: none;
+}
+.tb-exit:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+/* ── VIEWS ── */
+.view { display: none; animation: fadeIn .3s ease; }
+.view.on { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #0f1923 0%, #1a3045 55%, #0f2535 100%);
+  padding: 72px 28px 60px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(26,107,107,.25), transparent);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-block;
+  border: 1px solid rgba(192,57,43,.6);
+  color: #e8a09a; font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  color: #fff; font-size: clamp(28px, 5vw, 50px);
+  line-height: 1.12; margin-bottom: 18px;
+}
+.hero h1 em { color: #7ecece; font-style: italic; }
+.hero p { color: rgba(255,255,255,.55); max-width: 480px; margin: 0 auto 36px; line-height: 1.65; font-size: 15px; }
+
+/* ── FORM WRAPPER ── */
+.form-wrap { max-width: 660px; margin: 0 auto; padding: 52px 24px 80px; }
+.f-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+.f-title { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 32px; color: var(--ink); }
+
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 36px; box-shadow: var(--shadow);
+}
+
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fg { display: flex; flex-direction: column; gap: 7px; }
+.fg.span2 { grid-column: 1/-1; }
+
+label {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ink2);
+}
+input, select, textarea {
+  font-family: 'Figtree', sans-serif; font-size: 14px; color: var(--ink);
+  background: var(--paper); border: 1.5px solid var(--border);
+  border-radius: 9px; padding: 11px 14px; outline: none;
+  transition: border-color .18s, box-shadow .18s; width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft);
+}
+textarea { resize: vertical; min-height: 76px; }
+
+/* Upload */
+.upload-zone {
+  position: relative; border: 2px dashed var(--border);
+  border-radius: 11px; padding: 30px 20px; text-align: center;
+  cursor: pointer; background: var(--paper); transition: all .2s;
+}
+.upload-zone:hover { border-color: var(--teal); background: var(--teal-soft); }
+.upload-zone.ok { border-color: var(--green); background: var(--green-soft); }
+.upload-zone input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  border: none; padding: 0; background: none; width: 100%; height: 100%;
+}
+.uz-icon { font-size: 30px; margin-bottom: 8px; }
+.uz-label { font-size: 13px; color: var(--ink2); }
+.uz-label b { color: var(--ink); }
+.uz-hint { font-size: 11px; color: var(--ink3); margin-top: 4px; }
+.uz-file { font-size: 13px; color: var(--green); font-weight: 600; margin-top: 8px; }
+
+/* Progress bar */
+.progress-wrap { display: none; margin-top: 16px; }
+.progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); width: 0%; transition: width .3s; border-radius: 3px; }
+.progress-label { font-size: 12px; color: var(--ink3); margin-top: 6px; text-align: center; }
+
+.btn-submit {
+  width: 100%; margin-top: 28px;
+  background: linear-gradient(135deg, var(--red), #8b1a1a);
+  color: #fff; border: none; padding: 15px;
+  border-radius: 10px; font-family: 'Figtree', sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: all .2s; letter-spacing: .01em;
+  box-shadow: 0 4px 16px rgba(192,57,43,.35);
+}
+.btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,57,43,.4); }
+.btn-submit:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; }
+
+.toast {
+  display: none; margin-top: 18px; padding: 14px 18px; border-radius: 10px;
+  font-size: 14px; font-weight: 500; text-align: center; border: 1.5px solid;
+}
+.toast.ok  { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.toast.err { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+
+/* ── PIN SCREEN ── */
+.pin-wrap { max-width: 420px; margin: 80px auto; padding: 0 20px; }
+.pin-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 52px 40px; text-align: center; box-shadow: var(--shadow-lg);
+}
+.pin-ico { font-size: 52px; margin-bottom: 20px; }
+.pin-card h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+.pin-card p { color: var(--ink3); font-size: 14px; margin-bottom: 28px; line-height: 1.55; }
+.pin-input { text-align: center; font-size: 26px; letter-spacing: .35em; font-weight: 700; }
+.pin-go {
+  width: 100%; margin-top: 14px;
+  background: var(--ink); color: #fff; border: none;
+  padding: 14px; border-radius: 10px;
+  font-family: 'Figtree', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: background .2s;
+}
+.pin-go:hover { background: #1a3045; }
+.pin-err { color: var(--red); font-size: 13px; margin-top: 10px; display: none; }
+.pin-hint { margin-top: 20px; font-size: 11px; color: var(--ink3); }
+
+/* ── DASHBOARD ── */
+.dash-top {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 28px 32px; display: flex; align-items: flex-start;
+  justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.dash-ht { font-family: 'Playfair Display', serif; font-size: 28px; }
+.dash-sub { color: var(--ink3); font-size: 13px; margin-top: 3px; }
+
+.stats-row {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  padding: 18px 32px; background: var(--cream); border-bottom: 1px solid var(--border);
+}
+.stat {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 20px; min-width: 110px;
+}
+.stat-n { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--ink); }
+.stat-l { font-size: 12px; color: var(--ink3); margin-top: 1px; }
+
+/* Tabs docenti */
+.dash-body { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 200px); }
+.sidebar {
+  border-right: 1px solid var(--border); background: var(--white);
+  overflow-y: auto; padding: 16px 0;
+}
+.sidebar-head { padding: 0 16px 12px; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink3); }
+.search-doc { margin: 0 12px 10px; }
+.search-doc input { font-size: 13px; padding: 8px 12px; }
+.doc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px; cursor: pointer; transition: background .15s;
+  border-left: 3px solid transparent;
+}
+.doc-item:hover { background: var(--paper); }
+.doc-item.active { background: var(--teal-soft); border-left-color: var(--teal); }
+.doc-av {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.doc-av.red { background: var(--red); }
+.doc-av.gold { background: var(--gold); }
+.doc-name { font-size: 13.5px; font-weight: 500; }
+.doc-count { font-size: 11px; color: var(--ink3); margin-top: 1px; }
+
+/* Main panel */
+.main-panel { padding: 28px 28px 60px; overflow-y: auto; background: var(--paper); }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.panel-name { font-family: 'Playfair Display', serif; font-size: 26px; }
+.panel-sub { color: var(--ink3); font-size: 13px; margin-top: 2px; }
+.btn-export {
+  background: var(--ink); color: #fff; border: none;
+  padding: 9px 18px; border-radius: 8px;
+  font-family: 'Figtree', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: background .2s;
+}
+.btn-export:hover { background: #1a3045; }
+
+/* Course cards */
+.course-grid { display: grid; gap: 14px; }
+.course-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 11px; padding: 20px 22px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 8px 16px; align-items: start;
+}
+.cc-title { font-weight: 700; font-size: 15px; grid-column: 1; }
+.cc-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; grid-column: 1; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 500;
+}
+.chip.date { background: var(--cream); color: var(--ink2); }
+.chip.ore  { background: var(--teal-soft); color: var(--teal); }
+.chip.ente { background: #fef3e2; color: var(--gold); }
+.cc-note { font-size: 13px; color: var(--ink3); margin-top: 8px; grid-column: 1; line-height: 1.5; }
+.cc-actions { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.att-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--teal-soft); color: var(--teal);
+  text-decoration: none; padding: 7px 13px; border-radius: 7px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; transition: background .15s;
+}
+.att-btn:hover { background: #c0e8e8; }
+.del-btn {
+  background: none; border: none; color: var(--border); cursor: pointer;
+  font-size: 18px; padding: 4px; border-radius: 5px; transition: color .15s;
+}
+.del-btn:hover { color: var(--red); }
+
+.empty-panel { text-align: center; padding: 80px 20px; color: var(--ink3); }
+.empty-panel .ei { font-size: 56px; margin-bottom: 16px; }
+.empty-panel h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+
+/* Loading */
+.loading { text-align: center; padding: 60px 20px; color: var(--ink3); font-size: 15px; }
+.spinner {
+  display: inline-block; width: 32px; height: 32px;
+  border: 3px solid var(--border); border-top-color: var(--teal);
+  border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Config banner */
+.config-banner {
+  background: #fffbe6; border: 1.5px solid #f0c040; border-radius: 10px;
+  padding: 14px 18px; margin-bottom: 24px; font-size: 13px; color: #7a5c00; display: none;
+}
+
+@media (max-width: 700px) {
+  .fgrid { grid-template-columns: 1fr; }
+  .fg.span2 { grid-column: 1; }
+  .card { padding: 22px 16px; }
+  .dash-body { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 260px; }
+  .dash-top, .stats-row { padding-left: 16px; padding-right: 16px; }
+  .main-panel { padding: 20px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">📚</div>
+    <div>
+      <div class="brand-name">Registro Formazione</div>
+      <div class="brand-sub">IC Leinì</div>
+    </div>
+  </div>
+  <nav class="tb-nav">
+    <button class="tb-btn active" onclick="nav('insert')">Inserisci corso</button>
+    <button class="tb-btn" onclick="nav('pin')" id="adminBtn">Area Admin</button>
+  </nav>
+  <button class="tb-exit" id="exitBtn" onclick="logout()">Esci →</button>
+</header>
+
+<!-- ── VIEW: INSERIMENTO ── -->
+<div id="v-insert" class="view on">
+  <div class="hero">
+    <div class="hero-tag">Docenti</div>
+    <h1>Registra il tuo<br><em>corso di formazione</em></h1>
+    <p>Scegli il tuo nome, compila i dati e carica l'attestato. Il registro verrà aggiornato in tempo reale.</p>
+  </div>
+
+  <div class="form-wrap">
+    <div class="config-banner" id="configBanner">
+      ⚠️ <strong>Configurazione necessaria:</strong> sostituisci <code>TUO_SCRIPT_URL</code> nell'app con l'URL del tuo Google Apps Script.
+    </div>
+    <div class="f-eyebrow">Nuovo inserimento</div>
+    <div class="f-title">Dati del corso</div>
+    <div class="card">
+      <div class="fgrid">
+
+        <div class="fg span2">
+          <label>Il tuo nome *</label>
+          <select id="f-docente"><option value="">— Caricamento elenco… —</option></select>
+        </div>
+
+        <div class="fg span2">
+          <label>Titolo del corso *</label>
+          <input type="text" id="f-titolo" placeholder="Es. Disturbi Specifici dell'Apprendimento">
+        </div>
+
+        <div class="fg">
+          <label>Data del corso *</label>
+          <input type="date" id="f-data">
+        </div>
+
+        <div class="fg">
+          <label>Ore di formazione *</label>
+          <input type="number" id="f-ore" placeholder="Es. 8" min="1">
+        </div>
+
+        <div class="fg span2">
+          <label>Ente erogatore</label>
+          <input type="text" id="f-ente" placeholder="Es. MIUR, USR Piemonte, privato…">
+        </div>
+
+        <div class="fg span2">
+          <label>Note</label>
+          <textarea id="f-note" placeholder="Argomenti trattati, osservazioni…"></textarea>
+        </div>
+
+        <div class="fg span2">
+          <label>Attestato di frequenza</label>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="f-file" accept=".pdf,.jpg,.jpeg,.png" onchange="onFile(event)">
+            <div class="uz-icon">📎</div>
+            <div class="uz-label"><b>Clicca per caricare</b> oppure trascina qui</div>
+            <div class="uz-hint">PDF, JPG, PNG · max 8 MB</div>
+            <div class="uz-file" id="uzFile"></div>
+          </div>
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-label" id="progressLabel">Caricamento in corso…</div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn-submit" id="btnSubmit" onclick="submitForm()">✅ Salva nel registro</button>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: PIN ── -->
+<div id="v-pin" class="view">
+  <div class="pin-wrap">
+    <div class="pin-card">
+      <div class="pin-ico">🔐</div>
+      <h2>Area Amministratori</h2>
+      <p>Inserisci il PIN per accedere alla dashboard completa con l'anagrafica di tutti i docenti.</p>
+      <input class="pin-input" type="password" id="pinInput" placeholder="· · · ·" maxlength="6"
+        onkeydown="if(event.key==='Enter') checkPin()">
+      <button class="pin-go" onclick="checkPin()">Accedi alla dashboard</button>
+      <div class="pin-err" id="pinErr">❌ PIN non corretto. Riprova.</div>
+      <div class="pin-hint">Il PIN è configurabile nel file Apps Script</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: DASHBOARD ── -->
+<div id="v-dash" class="view">
+  <div class="dash-top">
+    <div>
+      <div class="dash-ht">Dashboard Formazione</div>
+      <div class="dash-sub" id="dashSub">Caricamento…</div>
+    </div>
+    <button class="btn-export" onclick="exportAll()">⬇ Esporta CSV completo</button>
+  </div>
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="dash-body">
+    <!-- Sidebar docenti -->
+    <aside class="sidebar">
+      <div class="sidebar-head">Docenti</div>
+      <div class="search-doc">
+        <input type="search" placeholder="🔍 Cerca docente…" oninput="filterDocs(this.value)">
+      </div>
+      <div id="docList"></div>
+    </aside>
+
+    <!-- Pannello corsi -->
+    <main class="main-panel" id="mainPanel">
+      <div class="empty-panel">
+        <div class="ei">👈</div>
+        <h3>Seleziona un docente</h3>
+        <p>Scegli un nome dalla lista per vedere tutti i corsi completati.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  CONFIGURAZIONE — sostituisci con il tuo URL
+// ══════════════════════════════════════════════════
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxPbqreyM_ylPnxRVheRmh_pMXzudAlQub-PVsSN-C53vQCmQj3kWEv3gSKnIn-fV-/exec';
+const ADMIN_PIN  = '1234'; // solo per verifica lato client, il vero PIN è in Apps Script
+// ══════════════════════════════════════════════════
+
+let isAdmin   = false;
+let allDocs   = [];       // { nome, records[] }
+let fileData  = null;
+
+// ── INIT ────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('f-data').value = new Date().toISOString().split('T')[0];
+  if (SCRIPT_URL.startsWith('INCOLLA')) {
+    document.getElementById('configBanner').style.display = 'block';
+    document.getElementById('f-docente').innerHTML = '<option>⚠️ Configura prima lo Script URL</option>';
+  } else {
+    loadDocenti();
+  }
+});
+
+// ── NAVIGAZIONE ─────────────────────────────────
+function nav(v) {
+  if (v === 'dash' && !isAdmin) { v = 'pin'; }
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('on'));
+  document.getElementById('v-' + v).classList.add('on');
+  document.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('active'));
+  if (v === 'insert') document.querySelectorAll('.tb-btn')[0].classList.add('active');
+  if (v === 'pin' || v === 'dash') document.querySelectorAll('.tb-btn')[1].classList.add('active');
+  if (v === 'dash') renderDash();
+}
+
+function logout() {
+  isAdmin = false;
+  document.getElementById('exitBtn').style.display = 'none';
+  nav('pin');
+}
+
+// ── PIN ──────────────────────────────────────────
+function checkPin() {
+  const val = document.getElementById('pinInput').value;
+  // Verifica server-side: prova a caricare i record con il PIN
+  document.getElementById('pinErr').style.display = 'none';
+  fetch(SCRIPT_URL + '?action=records&pin=' + encodeURIComponent(val))
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) {
+        isAdmin = true;
+        document.getElementById('exitBtn').style.display = 'inline-block';
+        document.getElementById('pinInput').value = '';
+        nav('dash');
+        loadDashData(val, data.records);
+      } else {
+        document.getElementById('pinErr').style.display = 'block';
+      }
+    })
+    .catch(() => {
+      // Fallback client-side se offline
+      if (val === ADMIN_PIN) {
+        isAdmin = true;
+        document.getElementById('exitBtn').style.display = 'inline-block';
+        document.getElementById('pinInput').value = '';
+        nav('dash');
+      } else {
+        document.getElementById('pinErr').style.display = 'block';
+      }
+    });
+}
+
+// ── CARICA DOCENTI ───────────────────────────────
+function loadDocenti() {
+  fetch(SCRIPT_URL + '?action=docenti')
+    .then(r => r.json())
+    .then(data => {
+      if (!data.ok) throw new Error();
+      const sel = document.getElementById('f-docente');
+      sel.innerHTML = '<option value="">— Seleziona il tuo nome —</option>' +
+        data.docenti.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+    })
+    .catch(() => {
+      document.getElementById('f-docente').innerHTML =
+        '<option value="">⚠️ Errore caricamento elenco</option>';
+    });
+}
+
+// ── FILE ─────────────────────────────────────────
+function onFile(e) {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 8 * 1024 * 1024) { alert('File troppo grande (max 8 MB)'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    fileData = { data: ev.target.result, nome: f.name, tipo: f.type };
+    document.getElementById('uzFile').textContent = '✔ ' + f.name;
+    document.getElementById('uploadZone').classList.add('ok');
+  };
+  reader.readAsDataURL(f);
+}
+
+// ── SUBMIT ───────────────────────────────────────
+async function submitForm() {
+  const docente = document.getElementById('f-docente').value;
+  const titolo  = document.getElementById('f-titolo').value.trim();
+  const data    = document.getElementById('f-data').value;
+  const ore     = document.getElementById('f-ore').value;
+
+  if (!docente || !titolo || !data || !ore) {
+    showToast('Compila i campi obbligatori: Nome, Titolo, Data e Ore.', 'err'); return;
+  }
+
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true; btn.textContent = '⏳ Salvataggio…';
+
+  // Mostra progress se c'è file
+  if (fileData) {
+    document.getElementById('progressWrap').style.display = 'block';
+    animateProgress();
+  }
+
+  const payload = {
+    action: 'addRecord',
+    docente, titolo, data, ore,
+    ente: document.getElementById('f-ente').value.trim(),
+    note: document.getElementById('f-note').value.trim(),
+    attestatoBase64: fileData?.data || null,
+    attestatoNome:   fileData?.nome || null,
+    attestatoTipo:   fileData?.tipo || null
+  };
+
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error);
+
+    resetForm();
+    showToast('✔ Corso salvato correttamente!', 'ok');
+  } catch (err) {
+    showToast('❌ Errore: ' + err.message, 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '✅ Salva nel registro';
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('progressFill').style.width = '0%';
+  }
+}
+
+function animateProgress() {
+  let pct = 0;
+  const fill  = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  const iv = setInterval(() => {
+    pct = Math.min(pct + Math.random() * 12, 88);
+    fill.style.width = pct + '%';
+    label.textContent = pct < 40 ? 'Preparazione file…' : pct < 75 ? 'Caricamento su Drive…' : 'Quasi fatto…';
+    if (pct >= 88) clearInterval(iv);
+  }, 300);
+}
+
+function resetForm() {
+  ['f-titolo','f-ente','f-note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-ore').value = '';
+  document.getElementById('f-docente').value = '';
+  document.getElementById('f-data').value = new Date().toISOString().split('T')[0];
+  document.getElementById('uzFile').textContent = '';
+  document.getElementById('uploadZone').classList.remove('ok');
+  fileData = null;
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 5000);
+}
+
+// ── DASHBOARD ────────────────────────────────────
+let dashRecords = [];
+let currentPin  = '';
+
+function loadDashData(pin, records) {
+  currentPin   = pin;
+  dashRecords  = records || [];
+  renderDash();
+}
+
+function renderDash() {
+  if (!isAdmin) return;
+
+  // Raggruppa per docente
+  const map = {};
+  dashRecords.forEach(r => {
+    if (!map[r.docente]) map[r.docente] = [];
+    map[r.docente].push(r);
+  });
+  allDocs = Object.entries(map)
+    .map(([nome, records]) => ({ nome, records }))
+    .sort((a, b) => a.nome.localeCompare(b.nome));
+
+  // Stats
+  const totOre = dashRecords.reduce((s, r) => s + (r.ore || 0), 0);
+  const totAtt = dashRecords.filter(r => r.urlAttestato).length;
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat"><div class="stat-n">${dashRecords.length}</div><div class="stat-l">Corsi totali</div></div>
+    <div class="stat"><div class="stat-n">${totOre}</div><div class="stat-l">Ore totali</div></div>
+    <div class="stat"><div class="stat-n">${allDocs.length}</div><div class="stat-l">Docenti attivi</div></div>
+    <div class="stat"><div class="stat-n">${totAtt}</div><div class="stat-l">Con attestato</div></div>
+  `;
+  document.getElementById('dashSub').textContent =
+    `${dashRecords.length} corsi · ${allDocs.length} docenti · ${totOre} ore totali`;
+
+  renderDocList(allDocs);
+}
+
+function renderDocList(docs) {
+  const colors = ['', 'red', 'gold'];
+  document.getElementById('docList').innerHTML = docs.map((d, i) => {
+    const initials = d.nome.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+    const cls = colors[i % 3];
+    return `<div class="doc-item" onclick="selectDoc('${esc(d.nome)}')" id="doc-${esc(d.nome)}">
+      <div class="doc-av ${cls}">${initials}</div>
+      <div>
+        <div class="doc-name">${esc(d.nome)}</div>
+        <div class="doc-count">${d.records.length} corso${d.records.length !== 1 ? 'i' : ''} · ${d.records.reduce((s,r)=>s+r.ore,0)}h</div>
+      </div>
+    </div>`;
+  }).join('') || '<div style="padding:20px 16px;color:var(--ink3);font-size:13px">Nessun docente trovato</div>';
+}
+
+function filterDocs(q) {
+  const filtered = allDocs.filter(d => d.nome.toLowerCase().includes(q.toLowerCase()));
+  renderDocList(filtered);
+}
+
+function selectDoc(nome) {
+  document.querySelectorAll('.doc-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('doc-' + nome);
+  if (el) el.classList.add('active');
+
+  const doc = allDocs.find(d => d.nome === nome);
+  if (!doc) return;
+
+  const panel = document.getElementById('mainPanel');
+  const totOre = doc.records.reduce((s, r) => s + r.ore, 0);
+
+  panel.innerHTML = `
+    <div class="panel-head">
+      <div>
+        <div class="panel-name">${esc(nome)}</div>
+        <div class="panel-sub">${doc.records.length} corsi completati · ${totOre} ore totali</div>
+      </div>
+      <button class="btn-export" onclick="exportDocente('${esc(nome)}')">⬇ Esporta CSV</button>
+    </div>
+    <div class="course-grid">
+      ${doc.records.length
+        ? doc.records.map(r => courseCard(r)).join('')
+        : '<div class="empty-panel"><div class="ei">📋</div><h3>Nessun corso ancora</h3><p>Questo docente non ha ancora registrato corsi.</p></div>'}
+    </div>
+  `;
+}
+
+function courseCard(r) {
+  const dataFmt = r.data ? r.data.split('-').reverse().join('/') : '—';
+  return `<div class="course-card">
+    <div class="cc-title">${esc(r.titolo)}</div>
+    <div class="cc-meta">
+      <span class="chip date">📅 ${dataFmt}</span>
+      <span class="chip ore">⏱ ${r.ore}h</span>
+      ${r.ente && r.ente !== '—' ? `<span class="chip ente">🏛 ${esc(r.ente)}</span>` : ''}
+    </div>
+    ${r.note ? `<div class="cc-note">${esc(r.note)}</div>` : ''}
+    <div class="cc-actions">
+      ${r.urlAttestato
+        ? `<a class="att-btn" href="${r.urlAttestato}" target="_blank">📎 Attestato</a>`
+        : '<span style="font-size:12px;color:var(--ink3)">Nessun attestato</span>'}
+      <button class="del-btn" onclick="delRecord('${r.id}', '${esc(r.docente)}')" title="Elimina">🗑</button>
+    </div>
+  </div>`;
+}
+
+async function delRecord(id, docente) {
+  if (!confirm('Eliminare questo corso?')) return;
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'deleteRecord', id, pin: currentPin })
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error);
+    dashRecords = dashRecords.filter(r => r.id != id);
+    renderDash();
+    selectDoc(docente);
+  } catch (e) { alert('Errore eliminazione: ' + e.message); }
+}
+
+function exportAll() {
+  csvDownload(dashRecords, 'registro_formazione_completo');
+}
+
+function exportDocente(nome) {
+  const doc = allDocs.find(d => d.nome === nome);
+  if (doc) csvDownload(doc.records, 'formazione_' + nome.replace(/\s/g,'_'));
+}
+
+function csvDownload(records, filename) {
+  const h = ['Docente','Corso','Data','Ore','Ente','Attestato','Note'];
+  const rows = records.map(r => [
+    r.docente, r.titolo, r.data, r.ore, r.ente,
+    r.urlAttestato || '', r.note
+  ].map(v => `"${String(v||'').replace(/"/g,'""')}"`));
+  const csv = [h, ...rows].map(r => r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'}));
+  a.download = filename + '_' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+}
+
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
